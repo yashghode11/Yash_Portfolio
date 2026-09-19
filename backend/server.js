@@ -8,33 +8,10 @@ const contactRoutes = require("./routes/contactRoutes");
 const app = express();
 
 // CORS
-const allowedVercelOrigin =
-  /^https:\/\/yash-portfolio-1ldj-[a-z0-9-]+-yash-2e52\.vercel\.app$/;
-
 app.use(
   cors({
-    origin: (origin, callback) => {
-      // Allow requests without an Origin header
-      // (for example, direct server-to-server requests)
-      if (!origin) {
-        return callback(null, true);
-      }
-
-      // Main Vercel project URL
-      if (origin === "https://yash-portfolio-1ldj.vercel.app") {
-        return callback(null, true);
-      }
-
-      // Allow Vercel deployment URLs for this project
-      if (allowedVercelOrigin.test(origin)) {
-        return callback(null, true);
-      }
-
-      return callback(new Error("Not allowed by CORS"));
-    },
-
+    origin: true,
     methods: ["GET", "POST", "OPTIONS"],
-
     allowedHeaders: ["Content-Type"],
   })
 );
@@ -66,7 +43,6 @@ const connectDB = async () => {
 app.use(async (req, res, next) => {
   try {
     await connectDB();
-
     next();
   } catch (error) {
     console.error("Database connection error:", error);
