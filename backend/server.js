@@ -7,8 +7,18 @@ const contactRoutes = require("./routes/contactRoutes");
 
 const app = express();
 
-// Middleware
-app.use(cors());
+// CORS
+app.use(
+  cors({
+    origin: [
+      "https://yash-portfolio-1ldj.vercel.app",
+      "https://yash-portfolio-1ldj-fze05jkph-yash-2e52.vercel.app",
+    ],
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type"],
+  })
+);
+
 app.use(express.json());
 
 // MongoDB connection
