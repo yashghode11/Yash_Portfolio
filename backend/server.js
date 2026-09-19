@@ -11,16 +11,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Contact API
-app.use("/api/contact", contactRoutes);
-
-// Test route
-app.get("/", (req, res) => {
-  res.json({
-    message: "Portfolio backend is running",
-  });
-});
-
 // MongoDB connection
 let isConnected = false;
 
@@ -40,12 +30,14 @@ const connectDB = async () => {
   }
 };
 
-// Connect MongoDB before handling requests
+// Connect to MongoDB before API routes
 app.use(async (req, res, next) => {
   try {
     await connectDB();
     next();
   } catch (error) {
+    console.error("Database connection error:", error);
+
     res.status(500).json({
       success: false,
       message: "Database connection failed.",
@@ -53,7 +45,15 @@ app.use(async (req, res, next) => {
   }
 });
 
-module.exports = app;
+// Contact API
+app.use("/api/contact", contactRoutes);
+
+// Test route
+app.get("/", (req, res) => {
+  res.json({
+    message: "Portfolio backend is running",
+  });
+});
 
 // Local development
 if (require.main === module) {
@@ -63,3 +63,5 @@ if (require.main === module) {
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }
+
+module.exports = app;
